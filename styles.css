@@ -1,0 +1,243 @@
+* {
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* Hero Gradient Background */
+.hero-gradient {
+    background: linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #4c1d95 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(124, 58, 202, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-gradient > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Profile Image Container */
+.profile-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4 / 5;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 3px solid rgba(165, 180, 252, 0.3);
+    box-shadow:
+        0 0 40px rgba(99, 102, 241, 0.3),
+        0 0 80px rgba(124, 58, 202, 0.2);
+    transition: all 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.profile-image-container:hover {
+    border-color: rgba(165, 180, 252, 0.6);
+    box-shadow:
+        0 0 60px rgba(99, 102, 241, 0.5),
+        0 0 100px rgba(124, 58, 202, 0.3);
+}
+
+.profile-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.fade-in.delay-100 {
+    animation-delay: 0.1s;
+}
+
+/* Navbar scroll effect */
+#navbar {
+    background: transparent;
+}
+
+#navbar.scrolled {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, #6366f1, #a78bfa, #e9d5ff);
+    top: 0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 80px;
+    min-height: 120px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: #6366f1;
+    border: 4px solid white;
+    border-radius: 50%;
+    top: 0;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: translateX(-50%) scale(1.5);
+    background: #4f46e5;
+}
+
+.timeline-content {
+    width: 45%;
+    position: relative;
+}
+
+.timeline-content.left {
+    margin-left: 0;
+    margin-right: auto;
+    text-align: right;
+    padding-right: 60px;
+}
+
+.timeline-content.right {
+    margin-left: auto;
+    margin-right: 0;
+    text-align: left;
+    padding-left: 60px;
+}
+
+/* Mobile Timeline */
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 30px;
+    }
+
+    .timeline-dot {
+        left: 30px;
+    }
+
+    .timeline-item {
+        margin-bottom: 60px;
+        min-height: auto;
+    }
+
+    .timeline-content {
+        width: calc(100% - 120px);
+        margin-left: 100px !important;
+        margin-right: 0 !important;
+        text-align: left !important;
+        padding: 0 !important;
+    }
+}
+
+/* Skill Cards */
+.skill-card {
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Section fade-in on scroll */
+.fade-in {
+    opacity: 0;
+}
+
+.fade-in.visible {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Link Active State */
+.nav-link.active {
+    color: #a78bfa;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+/* Button transitions */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Responsive padding */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2.25rem !important;
+    }
+
+    h2 {
+        font-size: 1.875rem !important;
+    }
+
+    .section-title {
+        font-size: 2rem !important;
+    }
+}
