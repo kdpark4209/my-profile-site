@@ -71,3 +71,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Initial active nav link
 updateActiveNavLink();
+
+// Accordion toggle function
+function toggleAccordion(event) {
+    const trigger = event.currentTarget;
+    const content = trigger.nextElementSibling;
+    const icon = trigger.querySelector('.accordion-icon');
+
+    // Toggle active classes
+    content.classList.toggle('active');
+    icon.classList.toggle('active');
+    trigger.classList.toggle('active');
+}

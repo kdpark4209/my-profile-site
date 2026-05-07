@@ -227,6 +227,109 @@ html {
     transform: translateY(-2px);
 }
 
+/* Portfolio Period Titles with Different Colors */
+/* Portfolio Accordion Trigger - Tech Stack Indigo style */
+.accordion-trigger {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%) !important;
+    color: #3730a3 !important;
+}
+
+.accordion-trigger:hover {
+    background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%) !important;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
+}
+
+.accordion-trigger.active {
+    background: linear-gradient(135deg, #c7d2fe 0%, #a5b4fc 100%) !important;
+    color: #312e81 !important;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+
+/* Portfolio Periods */
+.portfolio-period {
+    margin-bottom: 1rem;
+}
+
+.portfolio-period:last-child {
+    margin-bottom: 0;
+}
+
+/* Portfolio Accordion */
+.portfolio-period.accordion {
+    padding: 0;
+}
+
+.accordion-trigger {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: all 0.3s ease;
+    width: 100%;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.accordion-trigger:hover {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.18) 0%, rgba(124, 58, 202, 0.12) 100%);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
+}
+
+.accordion-trigger:hover h3 {
+    color: #4f46e5;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.accordion-content.active {
+    max-height: 2000px;
+}
+
+.accordion-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #6366f1;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+.accordion-trigger:hover .accordion-icon {
+    background-color: #4f46e5;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.accordion-icon.active {
+    transform: rotate(180deg);
+}
+
+/* Contact Section Enhancement */
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    min-width: 2.5rem;
+    text-align: center;
+}
+
 /* Responsive padding */
 @media (max-width: 640px) {
     h1 {
